@@ -1,0 +1,1 @@
+export { HistoricTraditionTheme } from './HistoricTraditionTheme';

@@ -1,0 +1,118 @@
+name: florilan
+
+services:
+  # ──────────────────────────────────────────────
+  # PostgreSQL – Central Data Store
+  # ──────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: florilan-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: florilan
+      POSTGRES_USER: florilan
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-florilan_secret}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U florilan"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ──────────────────────────────────────────────
+  # Redis – Session Cache & Job Queue
+  # ──────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: florilan-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # ──────────────────────────────────────────────
+  # Backend API (Node.js/Express)
+  # ──────────────────────────────────────────────
+  backend:
+    build: ./backend
+    container_name: florilan-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: florilan
+      DB_USER: florilan
+      DB_PASSWORD: ${DB_PASSWORD:-florilan_secret}
+      JWT_SECRET: ${JWT_SECRET:-CHANGE_ME_IN_PRODUCTION}
+      FRONTEND_URL: http://localhost:5173
+      AZURE_CLIENT_ID: ${AZURE_CLIENT_ID:-}
+      AZURE_TENANT_ID: ${AZURE_TENANT_ID:-}
+      AZURE_CLIENT_SECRET: ${AZURE_CLIENT_SECRET:-}
+      FFAGENT_API_URL: ${FFAGENT_API_URL:-https://api.service.ff-agent.com/v1/WebService/}
+      FFAGENT_WEB_API_TOKEN: ${FFAGENT_WEB_API_TOKEN:-}
+      FFAGENT_WEB_API_KEY: ${FFAGENT_WEB_API_KEY:-}
+      FFAGENT_ACCESS_TOKEN: ${FFAGENT_ACCESS_TOKEN:-}
+      BACKUP_DIR: /app/backups
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - ./backend:/app
+      - ./db:/app/db
+      - /app/node_modules
+      - backups:/app/backups
+      - uploads:/app/uploads
+    ports:
+      - "3001:3001"
+
+  # ──────────────────────────────────────────────
+  # Frontend (Vite Dev Server)
+  # ──────────────────────────────────────────────
+  frontend:
+    image: node:20-alpine
+    container_name: florilan-frontend
+    working_dir: /app
+    restart: unless-stopped
+    depends_on:
+      - backend
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    command: sh -c "npm install && npm run dev -- --host"
+    environment:
+      NODE_ENV: development
+      VITE_API_URL: http://localhost:3001
+
+  # ──────────────────────────────────────────────
+  # Adminer – DB Admin UI (Dev only)
+  # ──────────────────────────────────────────────
+  adminer:
+    image: adminer:latest
+    container_name: florilan-adminer
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+      ADMINER_DEFAULT_DB: florilan
+
+volumes:
+  pgdata:
+  backups:
+  uploads:

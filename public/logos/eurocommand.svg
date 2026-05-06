@@ -1,0 +1,18 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradEC" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#15803d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0b4f27;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#gradEC)" rx="40"/>
+  <g transform="translate(100, 100)">
+    <circle cx="-15" cy="-15" r="12" fill="white" opacity="0.95"/>
+    <circle cx="15" cy="-15" r="12" fill="white" opacity="0.9"/>
+    <circle cx="-15" cy="15" r="12" fill="white" opacity="0.9"/>
+    <circle cx="15" cy="15" r="12" fill="white" opacity="0.95"/>
+    <rect x="-8" y="-25" width="16" height="50" fill="white" opacity="0.8"/>
+    <rect x="-25" y="-8" width="50" height="16" fill="white" opacity="0.8"/>
+    <text x="0" y="55" font-size="24" font-weight="bold" text-anchor="middle" fill="white" font-family="Arial">EC</text>
+  </g>
+</svg>

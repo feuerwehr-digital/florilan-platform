@@ -1,0 +1,14 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradFP" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#dc2626;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#991b1b;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#gradFP)" rx="40"/>
+  <g transform="translate(100, 100)">
+    <path d="M 0 -30 L 15 -10 L 20 10 L 0 0 L -20 10 L -15 -10 Z" fill="white" opacity="0.95"/>
+    <path d="M 0 5 L 10 20 L 5 35 L 0 25 L -5 35 L -10 20 Z" fill="white" opacity="0.85"/>
+    <text x="0" y="50" font-size="24" font-weight="bold" text-anchor="middle" fill="white" font-family="Arial">FP</text>
+  </g>
+</svg>

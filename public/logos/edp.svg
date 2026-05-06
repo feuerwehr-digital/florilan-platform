@@ -1,0 +1,14 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradEDP" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22c55e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#16a34a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#gradEDP)" rx="40"/>
+  <g transform="translate(100, 100)">
+    <path d="M -30 -10 L -30 10 M -10 -20 L -10 20 M 10 -15 L 10 25 M 30 -20 L 30 15" stroke="white" stroke-width="5" stroke-linecap="round"/>
+    <path d="M -30 -30 Q 10 -45 30 -30" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="0" y="55" font-size="24" font-weight="bold" text-anchor="middle" fill="white" font-family="Arial">EDP</text>
+  </g>
+</svg>
